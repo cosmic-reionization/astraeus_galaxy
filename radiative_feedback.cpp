@@ -12,32 +12,29 @@
 /* RADIATIVE FEEDBACK                                                  */
 /*---------------------------------------------------------------------*/
 
-float calc_radiative_feedback(const float hubble_h, const float omega_m, const int32_t snapnumber, float Mvir, const float photHI_bg, const float scalefactor, const float zreion, const int32_t reion_flag, const float temp, const float mu, const int32_t radfeedback_model){
+float calc_radiative_feedback(const float hubble_h, const float omega_m, const int32_t snapnumber, float Mvir, const float photHI_bg, const float scalefactor, const float zreion, const float temp, const float mu, const int32_t radfeedback_model){
     float z = 1./scalefactor - 1.;
-    //float zreion = thisGal->zreion;
     float fg = 1.;
 
-    // TODO: remove the reion_flag and keep Gnedin as default
-    if(reion_flag == 1){   
-        if(zreion > 0.){
-            if(radfeedback_model == 1){
-                // requires input in units of Msun
-                fg = fg_radfb_Sobacchi(photHI_bg, Mvir/hubble_h, z, zreion);
-            }else if(radfeedback_model == 2){
-                // requires inputs in units of h^-1 Msun
-                fg = fg_radfb_Gnedin(Mvir, temp, mu, z, zreion, zreion, omega_m);
-            }else if(radfeedback_model == 3){
-                // requires inputs in units of h^-1 Msun
-                fg = fg_radfb_Mjeans(Mvir, temp, mu, z, omega_m);
-            }else if(radfeedback_model == 4){
-                // requires inputs in units of h^-1 Msun
-                fg = fg_radfb_Mcool(Mvir, temp, mu, z, omega_m);
-            }else if(radfeedback_model == 5){
-                // requires inputs in units of h^-1 Msun
-                fg = fg_radfb_TempEvol(Mvir, temp, mu, z, zreion, zreion, omega_m);
-            }
-        } //else: Gnedin below
-    }
+    // if the halo is has been reionised at early redshift
+    if(zreion > 0.){
+        if(radfeedback_model == 1){
+            // requires input in units of Msun
+            fg = fg_radfb_Sobacchi(photHI_bg, Mvir/hubble_h, z, zreion);
+        }else if(radfeedback_model == 2){
+            // requires inputs in units of h^-1 Msun
+            fg = fg_radfb_Gnedin(Mvir, temp, mu, z, zreion, zreion, omega_m);
+        }else if(radfeedback_model == 3){
+            // requires inputs in units of h^-1 Msun
+            fg = fg_radfb_Mjeans(Mvir, temp, mu, z, omega_m);
+        }else if(radfeedback_model == 4){
+            // requires inputs in units of h^-1 Msun
+            fg = fg_radfb_Mcool(Mvir, temp, mu, z, omega_m);
+        }else if(radfeedback_model == 5){
+            // requires inputs in units of h^-1 Msun
+            fg = fg_radfb_TempEvol(Mvir, temp, mu, z, zreion, zreion, omega_m);
+        }
+    } 
     else{
         // requires inputs in units of h^-1 Msun
         fg = fg_radfb_Gnedin(Mvir, temp, mu, z, 8., 7., omega_m);

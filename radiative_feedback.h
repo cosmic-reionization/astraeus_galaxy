@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-float calc_radiative_feedback(const float hubble_h, const float omega_m, int32_t snapnumber, float Mvir, const float photHI_bg, const float scalefactor, const float zreion, const int32_t reion_flag, const float temp, const float mu, const int32_t radfeedback_model);
+float calc_radiative_feedback(const float hubble_h, const float omega_m, int32_t snapnumber, float Mvir, const float photHI_bg, const float scalefactor, const float zreion, const float temp, const float mu, const int32_t radfeedback_model);
 
 /*---------------------------------------------------------------------*/
 /* MASS LIMITS                                                         */
